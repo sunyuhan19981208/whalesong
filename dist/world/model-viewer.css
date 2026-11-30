@@ -1,0 +1,107 @@
+dialog.whale-atelier {
+  --pearl: #f4efe2;
+  --brass: #dec698;
+  --atelier-accent: #5d86bf;
+  width: min(1100px, 94vw);
+  height: min(760px, 89dvh);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: auto;
+  overflow: hidden;
+  color: var(--pearl);
+  background: #122632;
+  border: 1px solid #9ebbc35c;
+  box-shadow: 0 40px 100px #0009;
+}
+.whale-atelier::backdrop {background: #041119c9;backdrop-filter: blur(9px)}
+.whale-atelier button {font: inherit;color: inherit;cursor: pointer;background: transparent;border: 0}
+.whale-atelier button:focus-visible,.whale-atelier canvas:focus-visible {outline: 2px solid #efd6a1;outline-offset: -3px}
+.atelier-layout {height: 100%;display:grid;grid-template: 60px minmax(0,1fr) / minmax(0,1fr) clamp(202px,23vw,270px)}
+.atelier-header {
+  grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,2.6vw,35px);
+  border-bottom:1px solid #afc9c13c;background:linear-gradient(105deg,#102b38,#132733)
+}
+.atelier-header h2 {margin:0;font:500 18px/1.4 var(--serif,serif);letter-spacing:.16em}
+.atelier-header h2 i {font-style:normal;font-size:23px;color:var(--brass);margin-right:7px}
+.whale-atelier .atelier-exit {display:flex;gap:13px;align-items:center;min-height:42px;font-size:12px;letter-spacing:.12em;color:#e2e8e2}
+.atelier-exit span {display:grid;place-items:center;border:1px solid #bfd0c45c;border-radius:50%;width:27px;height:27px;font:300 21px/1 Arial,sans-serif;color:var(--brass)}
+.atelier-stage {
+  position:relative;isolation:isolate;min-width:0;min-height:0;overflow:hidden;
+  background: radial-gradient(ellipse at 50% 80%,#649493 0%,#41666e 27%,#294954 62%,#213c49 84%,#193440 100%);
+  background: radial-gradient(ellipse at 48% 64%,color-mix(in srgb,var(--atelier-accent) 18%,#7b9a99) 0%,color-mix(in srgb,var(--atelier-accent) 12%,#506c71) 42%,#25414c 81%,#1a3541);
+}
+.atelier-stage::before,.atelier-stage::after,.atelier-halo {content:"";position:absolute;pointer-events:none}
+.atelier-stage::before {z-index:-1;inset:0;background:linear-gradient(115deg,#c9e6de19,transparent 36%),linear-gradient(0deg,#15333e99,transparent 33%)}
+.atelier-stage::after {
+  inset:16px;border:1px solid #c6dacc1f;
+  mask-image:linear-gradient(135deg,#000 0%,transparent 22%,transparent 76%,#000);
+}
+.atelier-halo {
+  width:min(68%, 410px);aspect-ratio:1;left:50%;top:48%;transform:translate(-50%,-50%);z-index:-1;
+  border:1px solid #e2e6ca24;border-radius:50%;box-shadow:0 0 0 9px #a8c9bb08,0 0 0 10px #e2e6ca13;
+}
+.atelier-halo::before,.atelier-halo::after {
+  content:"";position:absolute;width:4px;height:4px;border:1px solid #d6e1bd89;transform:rotate(45deg);
+}
+.atelier-halo::before {left:calc(50% - 3px);top:-3px}.atelier-halo::after {right:-3px;top:calc(50% - 3px)}
+.atelier-stage canvas {position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.atelier-stage canvas.dragging {cursor:grabbing}
+.atelier-loading {
+  position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;
+  background:#203942ab;color:#f4e9d0;letter-spacing:.1em;font-size:14px;
+}
+.atelier-loading button {border:1px solid #cad0b370;padding:8px 18px}
+.atelier-tools {
+  display:flex;flex-flow:column;justify-content:center;position:relative;min-width:0;overflow:auto;
+  padding:clamp(17px,2.7vw,38px);
+  background:radial-gradient(ellipse at 10% 20%,#29434a98,transparent 63%),#152b37;
+  border-left:1px solid #c6d2bc3b;
+}
+.atelier-identity {padding:0 0 clamp(17px,3.5vh,39px);border-bottom:1px solid #99b0af42}
+.atelier-model {display:block;color:var(--brass);font:500 10px/1.35 Arial,sans-serif;text-transform:uppercase;letter-spacing:.23em}
+.atelier-name {margin:9px 0 7px;font:500 clamp(26px,3.2vw,41px)/1.22 var(--serif,serif);letter-spacing:.065em}
+.atelier-title {margin:0;color:#bfd2d2;font:400 14px/1.6 var(--serif,serif);letter-spacing:.1em}
+.atelier-options {display:grid;gap:17px;padding:clamp(17px,3.5vh,36px) 0 0}
+.atelier-group small {display:block;margin:0 0 6px;font:500 11px/1.5 sans-serif;color:#b8cace;letter-spacing:.16em}
+.atelier-group>div {display:flex;align-items:stretch;gap:2px}
+.atelier-group button {flex:1;min-height:38px;white-space:nowrap;padding:5px 3px;border:1px solid #b5cbc237;background:#142c374d;font-size:13px}
+.atelier-group button:hover,.atelier-switch button:hover {border-color:#dfc79899}
+.atelier-group [aria-pressed=true] {color:#24363a;background:var(--brass);border-color:#e6cfa2}
+.atelier-instructions {margin:20px 0 0;font:400 11px/1.65 sans-serif;color:#a7bec1;letter-spacing:.035em}
+.atelier-switch {display:flex;gap:13px;align-items:center;width:max-content;margin-top:clamp(20px,4.8vh,60px)}
+.atelier-switch button {border:1px solid #b5cbc25b;border-radius:50%;width:39px;height:39px;display:grid;place-content:center;color:var(--brass);font:400 25px/1 Georgia,serif}
+.atelier-count {color:#d5dbcd;font:500 13px/1.25 Georgia,serif;letter-spacing:.1em}
+@media (max-width:680px) and (orientation:portrait) {
+  dialog.whale-atelier {width:100vw;height:100dvh;border:0}
+  .atelier-layout {grid-template:calc(50px + env(safe-area-inset-top)) minmax(0,1fr) auto / minmax(0,1fr)}
+  .atelier-header {padding:env(safe-area-inset-top) 17px 0}
+  .atelier-stage::after {inset:10px}
+  .atelier-tools {overflow:visible;display:grid;grid-template: auto auto / minmax(0,1fr) auto;gap:12px 10px;padding:14px 17px max(16px,env(safe-area-inset-bottom));border:0;border-top:1px solid #b7cbbe3b}
+  .atelier-identity {padding:0;border:0}
+  .atelier-model {font-size:9px}
+  .atelier-name {display:inline;margin:1px 8px 0 0;font-size:23px}
+  .atelier-title {display:inline;font-size:12px}
+  .atelier-options {grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:2fr 3fr;gap:12px;padding:0}
+  .atelier-group small {font-size:10px;margin-bottom:3px}
+  .atelier-group button {min-height:37px}
+  .atelier-switch {grid-column:2;grid-row:1;margin:0;align-self:center;gap:7px}
+  .atelier-switch button {width:34px;height:34px}
+  .atelier-count {font-size:12px}
+  .atelier-instructions {grid-column:1/-1;grid-row:3;margin:0;font-size:10px}
+}
+@media (max-height:550px) and (orientation:landscape) {
+  dialog.whale-atelier {width:100vw;height:100dvh;border:0}
+  .atelier-layout {grid-template:44px minmax(0,1fr) / minmax(0,1fr) clamp(180px,28vw,260px)}
+  .atelier-header {padding-left:max(env(safe-area-inset-left),18px);padding-right:max(env(safe-area-inset-right),18px)}
+  .atelier-header h2 {font-size:16px}.atelier-header h2 i {font-size:20px}
+  .atelier-tools {padding:10px max(18px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) 15px}
+  .atelier-identity {padding-bottom:8px}.atelier-model {font-size:9px}.atelier-name {font-size:23px;margin:3px 0 2px}.atelier-title {font-size:11px}
+  .atelier-options {padding-top:9px;gap:8px}.atelier-group small {font-size:10px;margin-bottom:3px}
+  .atelier-group button {min-height:31px;font-size:12px}.atelier-instructions {margin:8px 0 0;font-size:10px}
+  .atelier-switch {margin-top:8px;gap:9px}.atelier-switch button {width:31px;height:31px}
+}
+
+.atelier-attribution {margin:5px 0 0;color:#bdcfd0;font:400 11px/1.5 sans-serif}
+.atelier-attribution a {color:var(--brass);text-decoration:underline;text-underline-offset:3px}
+@media (max-height:550px) and (orientation:landscape){.atelier-attribution{margin-top:2px;font-size:10px}}
