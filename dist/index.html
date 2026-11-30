@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a2431">
+<title>鲸之歌 · Song of the Whale</title><meta name="description" content="与十位 AI 共鸣者结伴，探索《鲸之歌》的三片原野与遗迹。">
+<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="preload" as="image" href="art/whale-dawn.webp"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="game.css"><link rel="stylesheet" href="hall.css">
+</head>
+<body>
+<div id="lobby" data-view="home">
+<header class="topbar">
+  <button class="brand" data-view="home" aria-label="鲸之歌首页">
+    <img class="brand-emblem" src="mark.svg" width="48" height="45" alt="">
+    <span class="brandwords"><strong>鲸之歌</strong><small>WHALESONG</small></span>
+  </button>
+  <nav aria-label="游戏导航"><button class="nav-item active" data-view="home" aria-current="page">冒险大厅</button><button class="nav-item" data-view="archive">角色图鉴</button><button class="nav-item" data-view="map">世界地图</button></nav>
+  <div class="toolbar"><button class="util" id="sound" aria-label="开启声音" title="开启声音"></button><button class="util" id="display" aria-label="显示设置" title="显示设置" data-icon="sliders"></button></div>
+</header>
+<main>
+<section id="home" class="hall" aria-label="冒险大厅">
+  <div class="hall-stage" id="hall-stage">
+    <div class="hall-scene"></div>
+    <div class="hall-portrait"><img id="hall-art" src="art/deepseek-action.webp" alt="大肥鱼的冒险立绘" fetchpriority="high"></div>
+    <div class="hall-glass"></div>
+    <div class="hall-copy">
+      <div class="story-kicker"><span class="chapter-compass" aria-hidden="true">✧</span><span id="story-chapter">第一章</span><i></i><span id="story-area">潮汐之门</span></div>
+      <h1 class="game-title"><img src="art/whalesong-title.svg" width="299" height="114" alt="鲸之歌"></h1>
+      <div class="literary-title" lang="en">Song of the Whale</div>
+      <p class="story-synopsis" id="story-synopsis">鲸尾拍出第一朵浪花，送来一封来自明天的信。</p>
+      <div class="hall-actions">
+        <button id="play" class="enter-world"><span class="play-symbol" data-icon="play"></span><b>进入大世界</b><span data-icon="arrow"></span></button>
+        <button class="model-button" id="hall-model-view"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m12 2.5 8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3zM3.5 7.3l8.5 4.9 8.5-4.9M12 12.2v9.3"/></svg>查看模型</button>
+      </div>
+    </div>
+    <div class="hall-caption">
+      <div class="hall-identity"><i></i><span id="hall-model">DEEPSEEK</span></div>
+      <div class="character-name"><h2 id="hall-name">大肥鱼</h2><span id="hall-element"></span></div>
+      <span id="hall-title">潮汐的来信</span>
+      <div class="portrait-tools"><button id="hall-file">角色档案</button><i></i><button id="art-view" aria-label="欣赏完整立绘" aria-pressed="false"><span>欣赏立绘</span></button></div>
+    </div>
+    <button id="art-exit" aria-label="退出立绘欣赏"><span data-icon="left"></span> 返回大厅</button>
+  </div>
+  <section class="hall-roster" aria-label="选择出战的共鸣者">
+    <div class="hall-roster-head"><h2><span class="roster-diamond" aria-hidden="true"></span>出战共鸣者<small>RESONATORS</small></h2><div><span class="roster-count"><b id="hall-index">01</b> / 10</span><button id="prev-resonator" aria-label="上一位共鸣者" data-icon="left"></button><button id="next-resonator" aria-label="下一位共鸣者" data-icon="right"></button></div></div>
+    <div class="hall-rail" id="hall-rail"></div>
+  </section>
+</section>
+<section id="archive" class="inner-page" hidden>
+  <div class="page-intro"><div class="micro"><i></i>RESONATOR ARCHIVE</div><h1>角色图鉴<span class="total">/ 10</span></h1><p>查看共鸣者的立绘、元素战技与 B 站形象出处，组建四人小队。</p></div>
+  <div id="party-strip"></div>
+  <div id="archive-grid" class="archive-grid"></div>
+</section>
+<section id="map" class="inner-page" hidden><div class="page-intro"><div class="micro"><i></i>WORLD MAP</div><h1>世界地图</h1><p>沿着星屑的轨迹，穿过三道界隙。</p></div><div class="map-grid" id="map-grid"></div></section>
+</main>
+<footer><button id="guide"><span data-icon="gamepad"></span> 操作指南</button><button id="attribution">二创署名与素材出处 <span data-icon="upRight"></span></button></footer></div>
+<div id="notice" role="status" aria-live="polite"></div>
+<dialog id="modal"><div id="modal-in"></div></dialog>
+<section id="game" hidden aria-label="鲸之歌大世界">
+<canvas id="field" tabindex="0" aria-label="三维探索场景"></canvas>
+<div class="world-shell" id="world-hud" hidden>
+  <div class="top-left"><button id="mini-map" aria-label="打开世界地图"><canvas id="radar" width="180" height="180"></canvas><span class="north">N</span><b class="map-notch"></b></button><div class="place"><small>WHALESONG</small><strong id="area-name">月潮原野</strong></div></div>
+  <div id="compass" aria-hidden="true"></div>
+  <div class="top-right"><button id="guide-world" class="hud-icon" title="操作指南" aria-label="操作指南" data-icon="gamepad"></button><button id="pause" class="hud-icon" title="暂停 Esc" aria-label="暂停冒险" data-icon="pause"></button></div>
+  <button id="quest" title="在地图中查看目标"><span class="quest-gem">✧</span><span><small id="quest-type">主线任务</small><b id="quest-title">潮汐之门</b><em id="quest-desc"></em></span></button>
+  <div id="marker" aria-hidden="true"><i>✧</i><span></span></div><div id="enemy-label" hidden><b></b><i><s></s></i></div><div id="floats"></div>
+  <div id="battle-party"></div>
+  <div id="joy" aria-label="移动摇杆"><i></i><b></b></div>
+  <div class="hero-status"><div><span id="travel-mode"></span><strong id="battle-name"></strong><em id="level"></em></div><div class="health"><i></i><b id="health-text"></b></div><div class="stamina" title="体力"><i></i></div></div>
+  <div class="world-actions"><button data-act="jump" aria-label="跳跃或滑翔" title="跳跃或滑翔" data-icon="jump"><!-- --></button><button data-act="dash" aria-label="冲刺" title="冲刺" data-icon="dash"></button><button data-act="burst" aria-label="元素爆发" title="元素爆发"></button><button data-act="skill" aria-label="元素战技" title="元素战技"></button><button data-act="attack" aria-label="普通攻击" title="普通攻击" data-icon="sword"></button></div>
+  <button id="interact" hidden><kbd>F</kbd><b></b></button>
+  <button id="controls-hint" aria-label="查看操作指南"></button>
+</div>
+<div id="arrival" hidden><small>WHALESONG ARCHIPELAGO</small><b></b><i></i></div><div id="world-toast" aria-live="polite"></div>
+<div id="burst-cut" hidden><img alt=""><div><small>ELEMENTAL BURST</small><b></b></div></div>
+<div id="world-overlay"><div class="world-card"><small>WHALESONG</small><h2>正在进入星屿</h2><p>载入三维地形与共鸣者模型…</p></div></div>
+</section>
+<script src="data.js"></script><script src="credits.js"></script><script src="app.js"></script><script type="module" src="world/boot.js"></script>
+</body></html>

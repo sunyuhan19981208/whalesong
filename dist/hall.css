@@ -1,0 +1,388 @@
+:root {
+  --ink: #0b1e28;
+  --panel: #122e3a;
+  --white: #fbf7e9;
+  --muted: #acbfc1;
+  --red: #e7ca96;
+  --line: #425660;
+  --page: clamp(22px, 5.8vw, 115px);
+  --serif: Georgia, "Songti SC", STSong, "Noto Serif CJK SC", serif;
+  --gold: #efdbad;
+  --left: max(var(--page), env(safe-area-inset-left));
+  --right: max(var(--page), env(safe-area-inset-right));
+}
+#lobby {
+  min-height: 100svh;
+  background: #0a202a;
+  color: var(--white);
+}
+#lobby .topbar {
+  height: 74px;
+  padding: 0 var(--right) 0 var(--left);
+  gap: clamp(31px, 7vw, 130px);
+  background: #0b2430;
+  border: 0;
+}
+#lobby .topbar::after {
+  content: "";
+  position: absolute;
+  left: var(--left);
+  right: var(--right);
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #ced8ce70, #ced8ce45 50%, #ced8ce25);
+  pointer-events: none;
+}
+#lobby[data-view=home] .topbar {
+  position: absolute;
+  inset: 0 0 auto;
+  background: linear-gradient(#0825339e, #0d2e3d26);
+}
+.brand {gap: 8px; text-align: left;}
+.brand-emblem {width: 43px; height: 41px; filter: drop-shadow(0 1px 3px #092a37);}
+.brandwords strong {font: 650 22px/1.12 var(--serif); color: #fff7e6; letter-spacing: .18em;}
+.brandwords small {font: 600 7px/1.2 Arial, sans-serif; letter-spacing: .25em; color: #efdfbb; margin-top: 6px;}
+#lobby nav {gap: clamp(18px, 3.1vw, 55px);}
+#lobby .nav-item {padding: 0; font-size: 14px; font-weight: 550; letter-spacing: .1em; color: #e1e9e9; text-shadow: 0 1px 4px #062735cc;}
+#lobby .nav-item.active, #lobby .nav-item:hover {color: #ffedbc;}
+#lobby .nav-item.active::after {height: 2px; background: #efd9a5; inset: auto 2px 0; transform: none;}
+#lobby .nav-item.active::before {
+  content: ""; position: absolute; width: 5px; height: 5px; bottom: -2px; left: calc(50% - 2px);
+  transform: rotate(45deg); background: #f8e4b6;
+}
+#lobby .toolbar {gap: 10px;}
+#lobby .util, .hall-roster-head button {
+  width: 34px; height: 34px; padding: 0; display: grid; place-items: center;
+  border-radius: 50%; color: #f9f5e8; border: 1px solid #eaf1df70; background: #14313d66;
+}
+#lobby .util:hover, .hall-roster-head button:hover {border-color: var(--gold); background: #56717c75;}
+#lobby .util .ico {width: 17px; height: 17px;}
+.hall {
+  display: flex; flex-direction: column; position: relative;
+  min-height: calc(100svh - 41px); overflow: hidden; isolation: isolate; background: #163f51;
+}
+.hall-stage {
+  position: relative; isolation: isolate; display: flex; align-items: center; flex: 1;
+  min-height: max(465px, calc(100svh - 209px));
+  padding: clamp(85px, 13svh, 165px) var(--right) clamp(40px, 4svh, 65px) var(--left);
+}
+.hall-scene, .hall-glass, .hall-portrait {position: absolute; inset: 0; pointer-events: none;}
+.hall-scene {
+  z-index: -4; background: #306a7c url(art/whale-dawn.webp) center 10% / cover no-repeat;
+}
+.hall-portrait {z-index: -3; overflow: hidden;}
+.hall-portrait img {
+  position: absolute; left: 49%; bottom: -24%; width: 42%; height: 108%;
+  object-fit: contain; object-position: center bottom;
+  filter: drop-shadow(-3px 8px 9px #12313d65);
+}
+.hall-glass {
+  z-index: -2;
+  background: linear-gradient(90deg, #081e2baf, #0b283b9c 22%, #0b2a3a4d 37%, transparent 56%),
+    linear-gradient(0deg, #102a36d9, #122d4140 15%, transparent 34%);
+}
+.hall-copy {position: relative; width: min(45%, 600px); margin-left: clamp(0px, .8vw, 18px); color: #fff9e9;}
+.story-kicker {display: flex; align-items: center; gap: 9px; color: #f3dfb4; letter-spacing: .18em; font-weight: 550; font-size: 12px; text-shadow: 0 1px 5px #102734;}
+.story-kicker i {width: 23px; height: 1px; background: #dcc99ba3;}
+.chapter-compass {font: normal 24px/.8 Georgia, serif; margin-right: 2px; color: #f1d594;}
+.game-title {margin: clamp(15px, 2.5vh, 33px) 0 0 -3px; line-height: 0;}
+.game-title img {width: clamp(245px, 26.1vw, 460px); max-width: 100%; height: auto; filter: drop-shadow(0 3px 7px #112d4980);}
+.literary-title {
+  margin: 5px 0 0 2px; display: flex; align-items: center; gap: 11px;
+  color: #f1dba7; font: 400 clamp(15px, 1.48vw, 26px)/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing: .13em; font-variant: small-caps; text-shadow: 0 1px 4px #163746;
+}
+.literary-title::after {content: ""; width: clamp(37px, 5.5vw, 95px); height: 1px; background: linear-gradient(90deg, #dec58b, #d5ba8c00);}
+.story-synopsis {margin-top: clamp(17px, 3.2svh, 34px); max-width: 29em; font-size: clamp(13px, 1.02vw, 17px); line-height: 1.85; letter-spacing: .075em; color: #f0f1e8; text-shadow: 0 1px 6px #112d3b;}
+.hall-actions {display: flex; align-items: center; gap: clamp(17px, 1.9vw, 34px); margin-top: clamp(23px, 4svh, 45px);}
+.enter-world {
+  display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 49px;
+  padding: 0 17px; background: linear-gradient(110deg, #f8edd2, #e7cf9b); color: #1c3944;
+  border: 1px solid #fcebc1; box-shadow: inset 0 0 0 3px #cfb887, inset 0 0 0 4px #efdebb, 0 4px 14px #0b2b3766;
+  letter-spacing: .13em; font-size: 15px; white-space: nowrap; transition: transform .2s, filter .2s;
+}
+.enter-world:hover {filter: brightness(1.09); transform: translateY(-2px);}
+.enter-world .play-symbol {width: 23px; height: 23px; border: 1px solid #967d50a0; border-radius: 50%; display: grid; place-items: center;}
+.enter-world .play-symbol .ico {width: 11px; height: 11px; margin-left: 1px;}
+.enter-world > span:last-child .ico {width: 17px; margin-left: 2px;}
+.model-button {
+  display: inline-flex; align-items: center; gap: 7px; padding: 10px 0;
+  font-size: 13px; color: #fffae9; letter-spacing: .07em; border-bottom: 1px solid #e5d8b587;
+  text-shadow: 0 1px 5px #12303f; white-space: nowrap;
+}
+.model-button:hover, .portrait-tools button:hover {color: var(--gold);}
+.model-button .ico {width: 17px; height: 17px;}
+.hall-caption {
+  position: absolute; right: var(--right); bottom: clamp(24px, 3.6vw, 64px); text-align: right;
+  max-width: 31%; text-shadow: 0 1px 4px #0d2537, 0 2px 13px #0d2537;
+}
+.hall-caption::before {
+  content: ""; position: absolute; z-index: -1; inset: -26px -28px -20px -32px;
+  background: radial-gradient(ellipse at 64% 60%, #102e3c9e, transparent 72%); pointer-events: none;
+}
+.hall-identity {display: flex; justify-content: flex-end; align-items: center; gap: 9px; font: 650 10px/1.2 Arial, sans-serif; color: #f2d99d; letter-spacing: .25em;}
+.hall-identity i {width: 24px; height: 1px; background: #e8cd94ac;}
+.character-name {display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 6px;}
+#hall-name {font: 600 clamp(22px, 2.5vw, 43px)/1.28 var(--serif); letter-spacing: .11em; margin: 0;}
+#hall-name.long {font-size: clamp(20px, 1.9vw, 32px);}
+#hall-element {display: grid; place-items: center; color: var(--element); background: #1c3c4cb3; border: 1px solid #dbe7e66b; border-radius: 50%; width: 22px; height: 22px;}
+#hall-element .ico {width: 13px; height: 13px;}
+#hall-element span {position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden;}
+#hall-title {display: block; margin-top: 3px; font: 500 14px/1.5 var(--serif); letter-spacing: .16em; color: #e8eeeb;}
+.portrait-tools {display: flex; align-items: center; justify-content: flex-end; gap: 9px; margin-top: 10px;}
+.portrait-tools button {padding: 4px 0; font-size: 11px; color: #f5ecd6; text-shadow: 0 1px 4px #142e3c;}
+.portrait-tools i {height: 10px; width: 1px; background: #dacba56b;}
+#art-exit {display: none;}
+.hall.admiring .hall-copy, .hall.admiring .hall-caption {visibility: hidden;}
+.hall.admiring .hall-glass {opacity: .28;}
+.hall.admiring .hall-portrait img {height: calc(100% - 80px); bottom: 0; left: 18%; width: 64%;}
+.hall.admiring #art-exit {display: inline-flex; align-items: center; gap: 7px; position: absolute; bottom: 20px; right: var(--right); font-size: 13px; padding: 9px 12px; border: 1px solid #ecdfbcaa; background: #14323dba;}
+.hall-roster {
+  position: relative; z-index: 2; padding: 15px var(--right) 17px var(--left);
+  border-top: 1px solid #c1c9b181;
+  background: radial-gradient(ellipse at 60% 0, #27465490, transparent 67%), #0d2733;
+}
+.hall-roster-head {display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;}
+.hall-roster-head h2 {margin: 0; display: flex; gap: 12px; align-items: center; font: 550 18px/1.4 var(--serif); letter-spacing: .12em;}
+.roster-diamond {position: relative; width: 10px; height: 10px; display: grid; place-items: center; border: 1px solid #ddc38c; transform: rotate(45deg);}
+.roster-diamond::after {content: ""; width: 4px; height: 4px; background: #dec994;}
+.hall-roster-head small {font: 550 9px/1 Arial, sans-serif; letter-spacing: .23em; color: #9db7be;}
+.hall-roster-head > div {display: flex; align-items: center; gap: 7px;}
+.roster-count {color: #abc1c4; font: 12px/1 Georgia, serif; letter-spacing: .07em; margin-right: 7px;}
+.roster-count b {font-weight: 500; font-size: 16px; color: var(--gold);}
+.hall-roster-head button {height: 26px; width: 27px; border-radius: 2px; border-color: #becdc53f; background: transparent;}
+.hall-roster-head button svg {width: 12px; height: 12px;}
+.hall-rail {
+  position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: clamp(6px,.7vw,12px);
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 3px 2px 4px;
+}
+.hall-rail::-webkit-scrollbar {display: none;}
+.resonator {
+  position: relative; isolation: isolate; padding: 0; overflow: hidden;
+  height: clamp(75px, 9.5svh, 122px);
+  border: 1px solid #b8d2c645; border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--character) 80%, #a8c8be), #29404e);
+  transition: border-color .18s, filter .18s; filter: saturate(.76) brightness(.85);
+}
+.resonator img {position: absolute; z-index: -2; inset: 0; width: 100%; height: 118%; object-fit: cover; object-position: center 21%; transition: transform .2s;}
+.resonator::before {content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, #0c202ce8, #1223335c 32%, transparent 62%);}
+.resonator span {position: absolute; left: 4px; right: 4px; bottom: 6px; color: #fff; text-shadow: 0 1px 4px #081225; font: 600 clamp(10px, .87vw, 15px)/1.15 var(--serif); letter-spacing: .03em;}
+.resonator i {position: absolute; top: 4px; left: 4px; display: grid; place-items: center; color: #fff7df; width: 16px; height: 16px; border: 1px solid #e3eeec50; background: #1c323d8a; border-radius: 50%;}
+.resonator i .ico {width: 10px; height: 10px;}
+.resonator[aria-pressed=true], .resonator:hover {border-color: #f1d8a1; filter: none;}
+.resonator:hover img {transform: scale(1.035);}
+.resonator[aria-pressed=true] {outline: 1px solid #e8ca8e; outline-offset: 1px;}
+.resonator[aria-pressed=true] em {position: absolute; width: 17px; height: 17px; top: 0; right: 0; background: #efd399; clip-path: polygon(0 0,100% 0,100% 100%);}
+#lobby footer {padding: 10px var(--right) max(10px, env(safe-area-inset-bottom)) var(--left); background: #0b2029; border-color: #a4c9cd24; min-height: 36px;}
+#lobby footer button {color: #b2c4c8; font-size: 11px; font-weight: 400; letter-spacing: .055em;}
+#lobby footer .ico {width: 13px; height: 13px;}
+#archive, #map {max-width: none; min-height: calc(100svh - 115px); background: radial-gradient(ellipse at 70% -15%, #294a54, transparent 65%), #102733;}
+.page-intro h1, .modal-box h2, .detail-copy h2, .map-card h3 {font-family: var(--serif); font-weight: 600;}
+.micro i {width: 14px; height: 1px; background: #ddc38d; transform: none;}
+.micro, .chapter-label {color: #e6cfa2;}
+.char-card, .map-card, .party-badge {border-color: #aac5c340; background-color: #17313c;}
+.map-card button, .detail-cta, .launch:hover {background: #e8d3a7; color: #193543;}
+.detail-model {display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 0 12px; padding: 7px 0; font-size: 12px; border-bottom: 1px solid #bfaf8a88; color: #efddbb;}
+.detail-model .ico {width: 11px; height: 11px;}
+dialog#modal {background: linear-gradient(120deg, #173541, #102531); border: 1px solid #a8b9aa75;}
+dialog#modal::backdrop {background: #061a26c2;}
+.close, .party-badge, .party-editor button, .kit > span, .guide-row kbd {background: #1c3844; color: #f4eedd;}
+.detail-art {background: radial-gradient(at 68% 24%, var(--tone), #172e3a 80%);}
+.detail-art::after {background: linear-gradient(0deg,#122f3d76,transparent 20%);}
+.close:hover, .display-option:hover {color: var(--gold);}
+.source a, .source-line a {color: #efd1a2;}
+.quality-field {display: flex; gap: 7px; padding: 12px 0 19px; border: 0;}
+.quality-field legend {font-size: 13px;}
+.quality-field button {border: 1px solid #84999a83; color: #c6d6d8; padding: 7px 14px;}
+.quality-field button[aria-pressed=true] {border-color: #e6c994; color: var(--gold); background: #d7bd8320;}
+button:focus-visible, a:focus-visible {outline: 2px solid #ffe5aa; outline-offset: 2px;}
+.load-world i {display: block; margin-top: 18px; height: 2px; background: linear-gradient(90deg,transparent,#a38b5c,transparent); animation: world-load 1.2s ease-in-out infinite;}
+@keyframes world-load {50% {opacity: .3;}}
+
+/* Keep the centre clear during play and group auxiliary actions at the edges. */
+#game {--textshadow: 0 1px 5px #102c35, 0 1px 10px #123544aa;}
+#game .place small {color: #ffdf9c; font-size: 9px;}
+#game .place strong {font-family: var(--serif); font-weight: 600;}
+#mini-map {border-color: #ece5cabb; box-shadow: 0 0 0 1px #314d54b5, 0 3px 11px #143b4588;}
+#game .hud-icon, .world-actions button {
+  border-color: #dbded0ab;
+  background: linear-gradient(148deg, #274957c9, #132e3ac9);
+  box-shadow: 0 1px 5px #17384566, inset 0 0 0 2px #abbdb124;
+}
+#game .hud-icon {width: 37px; height: 37px;}
+#game .top-right {top: max(var(--margin), env(safe-area-inset-top));}
+#quest {border-left-width: 1px; border-left-color: #f2cb89; background: linear-gradient(90deg, #112e3adc, #193443a8 65%, transparent);}
+#quest b {font-family: var(--serif); font-weight: 650; letter-spacing: .06em;}
+#battle-party button {background: linear-gradient(90deg,transparent,#102f3e7d 60%,#173946a3);}
+#battle-party img {box-shadow: 0 1px 5px #122a3488; border-color: #e3e2cdab;}
+#battle-party .active img {border-color: #f2d597; box-shadow: 0 0 0 2px #f1d68f61;}
+.world-actions [data-act=attack] {background: linear-gradient(140deg,#887c64d1,#344c58d9); border-color: #f2d8a7;}
+.hero-status .health {height: 9px; border-radius: 1px; border-color: #ffffff70; background: #233c46ad;}
+.hero-status .health i {background: linear-gradient(90deg,#6ab7a3,#b8dfc8);}
+.hero-status .stamina {height: 2px;}
+#world-overlay {background: #0d25359c;}
+#game[data-entering] #world-overlay {
+  background: linear-gradient(#102b39b8, #102838e6), #173746 url(art/whale-dawn.webp) center / cover;
+  backdrop-filter: none;
+}
+#game[data-entering] #field {opacity: 0;}
+#world-overlay .world-card, #world-overlay .world-map {border-radius: 4px; border-color: #b6aa88;}
+#world-overlay .world-card {border-top: 3px solid #b6a17c;}
+#arrival b {font-family: var(--serif); font-weight: 550;}
+@media (min-width: 1850px) {
+  .hall-copy {margin-left: 2vw;}
+  .hall-stage {min-height: max(600px, calc(100svh - 250px));}
+  .hall-roster {padding-block: 22px;}
+}
+@media (max-width: 950px) {
+  #lobby .topbar {height: 62px; gap: 5.5vw;}
+  .hall {min-height: calc(100svh - 36px);}
+  .hall-stage {min-height: max(422px, calc(100svh - 176px)); padding-top: 78px;}
+  .hall-roster {padding-top: 12px; padding-bottom: 14px;}
+  .hall-rail {grid-auto-columns: calc((100% - 7 * 7px) / 8); gap: 7px;}
+  .hall-roster-head h2 {font-size: 16px;}
+  .hall-portrait img {left: 47%; width: 47%; height: 110%; bottom: -25%;}
+  .hall-copy {width: 49%; margin-left: 0;}
+  .hall-caption {right: max(20px, env(safe-area-inset-right));}
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  :root {--page: clamp(15px, 4.35vw, 25px);}
+  #lobby .topbar {height: calc(56px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); gap: clamp(12px, 4vw, 28px);}
+  #lobby nav {gap: clamp(10px, 3.1vw, 18px);}
+  #lobby .nav-item {font-size: 12px; letter-spacing: 0;}
+  .brand {gap: 4px;}
+  .brand-emblem {width: 29px; height: 29px;}
+  .brandwords strong {font-size: 15px; letter-spacing: .1em;}
+  .brandwords small {font-size: 5px; letter-spacing: .18em; margin-top: 3px;}
+  #lobby .toolbar {gap: 3px;}
+  #lobby .util {width: 28px; height: 28px;}
+  #lobby .util .ico {width: 14px; height: 14px;}
+  .hall-stage {
+    align-items: flex-end; padding: 0 var(--right) 29px var(--left);
+    min-height: max(505px, calc(100svh - 164px - env(safe-area-inset-bottom)));
+  }
+  .hall-scene {background-position: 55% 0;}
+  .hall-portrait img {left: 13%; width: 104%; height: 83%; bottom: -2%;}
+  .hall-glass {background: linear-gradient(0deg, #0a2634f5, #092a3cce 15%, #13304475 35%, transparent 65%), linear-gradient(90deg,#14374d30,transparent 70%);}
+  .hall-copy {width: 100%;}
+  .story-kicker {font-size: 10px; gap: 7px;}
+  .chapter-compass {font-size: 17px;}
+  .story-kicker i {width: 15px;}
+  .game-title {margin-top: 10px; margin-left: -1px;}
+  .game-title img {width: clamp(166px, 51vw, 230px);}
+  .literary-title {font-size: 13px; margin-top: 3px; gap: 6px;}
+  .literary-title::after {width: 30px;}
+  .story-synopsis {font-size: 12px; margin-top: 13px; max-width: 20em; letter-spacing: .04em;}
+  .hall-actions {margin-top: 15px; gap: 17px;}
+  .enter-world {min-height: 42px; gap: 9px; padding-inline: 13px; font-size: 13px;}
+  .enter-world .play-symbol {width: 19px; height: 19px;}
+  .model-button {font-size: 12px; gap: 5px;}
+  .model-button .ico {width: 15px; height: 15px;}
+  .hall-caption {bottom: 131px; right: var(--right); max-width: 41%;}
+  .hall-caption::before {inset: -10px -16px;}
+  .hall-identity {font-size: 8px; gap: 5px;}
+  .hall-identity i {width: 15px;}
+  .character-name {margin-top: 3px; gap: 4px;}
+  #hall-name, #hall-name.long {font-size: 19px; letter-spacing: .04em;}
+  #hall-element {width: 17px; height: 17px;}
+  #hall-element .ico {width: 10px; height: 10px;}
+  #hall-title {font-size: 11px; margin-top: 1px;}
+  .portrait-tools {gap: 5px; margin-top: 3px;}
+  .portrait-tools button {font-size: 10px; padding-block: 7px;}
+  .hall-roster {padding-top: 10px; padding-bottom: 11px;}
+  .hall-roster-head {margin-bottom: 5px;}
+  .hall-roster-head h2 {font-size: 14px; gap: 8px;}
+  .hall-roster-head small {font-size: 7px;}
+  .hall-rail {grid-auto-columns: calc((100% - 4.3 * 6px) / 5.3); gap: 6px;}
+  .resonator {height: 62px;}
+  .resonator span {font-size: 10px; bottom: 4px;}
+  .resonator i {top: 3px; left: 3px; width: 13px; height: 13px;}
+  .resonator i .ico {width: 8px; height: 8px;}
+  .hall.admiring .hall-portrait img {width: 100%; left: 0; height: calc(100% - 72px); bottom: 0;}
+  #lobby footer button {font-size: 10px;}
+}
+@media (max-width: 365px) and (orientation: portrait) {
+  #lobby .topbar {gap: 9px;}
+  #lobby nav {gap: 7px;}
+  #lobby .nav-item {font-size: 11px;}
+  .brand-emblem {width: 25px;}
+  #lobby .util {width: 25px; height: 25px;}
+  .hall-caption {bottom: 151px;}
+  .hall-roster-head small {display: none;}
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  :root {--page: clamp(19px,4vw,45px);}
+  #lobby .topbar {height: 41px; gap: 38px;}
+  #lobby .nav-item {font-size: 12px;}
+  .brand {gap: 5px;}
+  .brand-emblem {width: 27px; height: 27px;}
+  .brandwords strong {font-size: 14px;}
+  .brandwords small {font-size: 5px; margin-top: 2px;}
+  #lobby .toolbar {gap: 6px;}
+  #lobby .util {width: 27px; height: 27px;}
+  #lobby .util .ico {width: 13px; height: 13px;}
+  .hall {min-height: 100svh;}
+  .hall-stage {min-height: max(233px, calc(100svh - 86px)); padding-top: 43px; padding-bottom: 12px;}
+  .hall-portrait img {height: 113%; bottom: -28%; left: 45%; width: 47%;}
+  .hall-copy {width: 51%;}
+  .story-kicker {font-size: 10px; gap: 6px;}
+  .chapter-compass {font-size: 16px;}
+  .game-title {margin-top: 8px;}
+  .game-title img {width: clamp(165px, 21vw, 250px);}
+  .literary-title {font-size: 13px; margin-top: 2px;}
+  .story-synopsis {font-size: 11px; margin-top: 7px;}
+  .hall-actions {gap: 15px; margin-top: 11px;}
+  .enter-world {min-height: 36px; font-size: 12px; padding: 0 12px; gap: 8px;}
+  .enter-world .play-symbol {height: 17px; width: 17px;}
+  .enter-world .play-symbol .ico {width: 8px;}
+  .model-button {font-size: 11px; padding-block: 6px;}
+  .model-button .ico {width: 14px; height: 14px;}
+  .hall-caption {bottom: 15px; right: var(--right);}
+  .hall-identity {font-size: 8px;}
+  #hall-name, #hall-name.long {font-size: 20px;}
+  #hall-element {width: 16px; height: 16px;}
+  #hall-element .ico {width: 10px; height: 10px;}
+  #hall-title {font-size: 11px; margin-top: 1px;}
+  .portrait-tools {margin-top: 2px;}
+  .portrait-tools button {font-size: 10px;}
+  .hall-roster {padding-top: 3px; padding-bottom: max(4px, env(safe-area-inset-bottom));}
+  .hall-roster-head {margin: 0;}
+  .hall-roster-head h2 {font-size: 12px; gap: 8px;}
+  .hall-roster-head small {font-size: 7px;}
+  .hall-roster-head button {width: 28px; height: 20px;}
+  .roster-count {font-size: 9px;}
+  .roster-count b {font-size: 12px;}
+  .hall-rail {grid-auto-columns: minmax(0,1fr); gap: 5px;}
+  .resonator {height: clamp(45px, 13svh, 65px);}
+  .resonator span {font-size: 9px; bottom: 3px;}
+  .resonator i {width: 12px; height: 12px; left: 2px; top: 2px;}
+  .resonator i .ico {width: 8px; height: 8px;}
+  .hall.admiring .hall-portrait img {height: calc(100% - 42px);}
+  #game .hud-icon {width: 32px; height: 32px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  #lobby *, #lobby *::before, #lobby *::after {animation: none !important; transition: none !important; scroll-behavior: auto !important;}
+}
+
+/* Keep long character files dismissible after scrolling on a phone. */
+#modal-in {display: grid;}
+#modal-in > * {grid-area: 1 / 1;}
+#modal-in > .close {
+  position: sticky; top: 8px; right: auto; align-self: start; justify-self: end;
+  margin: 8px 8px 0 0; border-radius: 50%; border-color: #e0dbbb7a;
+}
+@media (pointer: coarse) {
+  #modal-in > .close {width: 42px; height: 42px;}
+  .guide-row {min-height: 42px;}
+  #hall-file, #art-view {min-height: 32px;}
+  #lobby .util, .hall-roster-head button {position: relative;}
+  #lobby .util::after, .hall-roster-head button::after {content: ""; position: absolute; inset: -4px -1px;}
+  .world-actions button, .hud-icon {position: relative;}
+  .world-actions button::before {content: ""; display: block; position: absolute; inset: -3px; width: auto; height: auto; border: 0; background: none;}
+}
+@media (pointer: coarse) and (orientation: landscape) {
+  .enter-world, .model-button {min-height: 42px;}
+  #game .world-actions {bottom: max(calc(var(--margin) + 5px), env(safe-area-inset-bottom));}
+  #game .hero-status {bottom: max(11px, env(safe-area-inset-bottom));}
+  #game #joy {bottom: max(var(--margin), env(safe-area-inset-bottom));}
+}
